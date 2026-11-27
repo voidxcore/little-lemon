@@ -1,0 +1,107 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: min(620px, calc(100svh - 80px));
+  padding: clamp(48px, 5vw, 100px) clamp(20px, 5vw, 120px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.hero-image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(17 33 19 / 78%), rgb(17 33 19 / 20%));
+  content: "";
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: min(100%, 560px);
+  gap: clamp(16px, 2.5vw, 28px);
+  color: #fff;
+  text-align: left;
+}
+
+.hero-content h1 {
+  margin: 0;
+  color: #fff;
+  font-family: "Times New Roman", Times, serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.hero-content h6 {
+  margin: 0;
+  color: #f4cd0f;
+  font-family: "Times New Roman", Times, serif;
+  font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+  letter-spacing: 0.08em;
+}
+
+.hero-content p {
+  max-width: 48ch;
+  color: #fff;
+  font-family: "Times New Roman", Times, serif;
+  font-size: clamp(1rem, 1.7vw, 1.2rem);
+  line-height: 1.65;
+}
+
+.hero-button {
+  display: inline-block;
+  min-height: 48px;
+  padding: 13px 24px;
+  border: 0;
+  border-radius: 5px;
+  background-color: #f4cd0f;
+  color: #333;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.hero-button:hover {
+  background-color: #495e57;
+  color: #fff;
+}
+
+.hero-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 520px;
+    min-height: min(620px, calc(100svh - 68px));
+    padding: 48px 24px;
+  }
+
+  .hero::before {
+    background: rgb(17 33 19 / 68%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-button {
+    transition: none;
+  }
+}
